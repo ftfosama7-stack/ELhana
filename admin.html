@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111817">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https: blob:; connect-src 'self' https://*.supabase.co http://127.0.0.1:54321 http://localhost:54321 ws://127.0.0.1:5173 ws://localhost:5173; base-uri 'none'; form-action 'none'">
+  <title>لوحة الإدارة | ALHANA MOTORS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/admin.css">
+</head>
+<body>
+  <header class="admin-header">
+    <a class="brand" href="/" target="_blank" rel="noopener" aria-label="ALHANA MOTORS home">
+      <span class="brand-mark">A<span>M</span></span>
+      <span><b>ALHANA</b><small>MOTORS · INVENTORY</small></span>
+    </a>
+    <div class="header-tools">
+      <a class="back-link" href="/" target="_blank" rel="noopener" data-ar="العودة إلى الموقع" data-en="Back to website">العودة إلى الموقع</a>
+      <button class="notif-bell" id="notifBell" type="button" hidden aria-label="الإشعارات"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="notif-badge" hidden>0</span></button>
+      <button class="lang-toggle" id="languageToggle" type="button">English</button>
+      <button class="button button-outline" id="signOut" type="button" hidden data-ar="تسجيل الخروج" data-en="Sign out">تسجيل الخروج</button>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <section class="page-intro">
+      <span class="eyebrow" data-ar="إدارة المعرض" data-en="Showroom operations">إدارة المعرض</span>
+      <h1 data-ar="مخزونك، بوضوح." data-en="Your inventory, clearly managed.">مخزونك، بوضوح.</h1>
+      <p data-ar="إدارة آمنة لسيارات ALHANA MOTORS ومتابعة أداء الموقع." data-en="Securely manage ALHANA MOTORS vehicles and monitor site activity.">إدارة آمنة لسيارات ALHANA MOTORS ومتابعة أداء الموقع.</p>
+    </section>
+
+    <div class="notice" id="appNotice" role="status" aria-live="polite" hidden></div>
+
+    <section class="welcome-panel" id="welcomePanel" hidden aria-live="polite"><h2 id="welcomeTitle"></h2><p id="welcomeText"></p></section>
+    <section class="auth-card" id="authPanel" aria-labelledby="loginTitle">
+      <div class="section-mark">01 / ACCESS</div>
+      <h2 id="loginTitle" data-ar="دخول المدير" data-en="Manager sign in">دخول المدير</h2>
+      <p class="muted" data-ar="تسجيل الدخول مخصص لحساب المدير الذي أُنشئ في مشروع Supabase." data-en="Sign-in is limited to the manager account provisioned in your Supabase project.">تسجيل الدخول مخصص لحساب المدير الذي أُنشئ في مشروع Supabase.</p>
+      <form id="loginForm" autocomplete="on">
+        <label for="loginEmail" data-ar="البريد الإلكتروني" data-en="Email address">البريد الإلكتروني</label>
+        <input id="loginEmail" name="email" type="email" autocomplete="username" required maxlength="254" dir="ltr">
+        <label for="loginPassword" data-ar="كلمة المرور" data-en="Password">كلمة المرور</label>
+        <input id="loginPassword" name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128" dir="ltr">
+        <button class="button button-gold" id="loginButton" type="submit" data-ar="تسجيل الدخول" data-en="Sign in">تسجيل الدخول</button>
+      </form>
+      <p class="form-message" id="loginMessage" role="status" aria-live="polite"></p>
+      <div class="security-note" data-ar="لا يوجد إنشاء حساب عام. أضف المدير من لوحة Supabase ثم امنحه الصلاحية عبر ملف التهيئة المرفق." data-en="Public sign-up is not provided. Create the manager in Supabase and grant access with the included bootstrap SQL.">لا يوجد إنشاء حساب عام. أضف المدير من لوحة Supabase ثم امنحه الصلاحية عبر ملف التهيئة المرفق.</div>
+    </section>
+
+    <section class="dashboard" id="dashboard" hidden>
+      <div class="dashboard-layout">
+        <aside class="dashboard-sidebar" aria-label="Admin dashboard navigation">
+          <div class="sidebar-heading">
+            <span class="sidebar-kicker" data-ar="مساحة المدير" data-en="Manager workspace">مساحة المدير</span>
+            <strong>ALHANA MOTORS</strong>
+          </div>
+          <nav class="sidebar-nav" data-ar-label="التنقل الرئيسي للوحة الإدارة" data-en-label="Main admin navigation">
+            <a href="#home" data-view="home" class="is-active"><span class="nav-icon">⌂</span><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a>
+            <a href="#vehicles" data-view="vehicles"><span class="nav-icon">▣</span><span data-ar="إدارة السيارات" data-en="Vehicles">إدارة السيارات</span></a>
+            <a href="#employees" data-view="employees"><span class="nav-icon">♙</span><span data-ar="إدارة الموظفين" data-en="Employees">إدارة الموظفين</span></a>
+            <a href="#deals" data-view="deals"><span class="nav-icon">⇄</span><span data-ar="إدارة المعاملات" data-en="Transactions">إدارة المعاملات</span></a>
+          </nav>
+        </aside>
+        <main class="dashboard-content">
+      <section class="view" id="view-home" data-view-panel="home">
+        <div class="dashboard-heading" id="overviewPanel">
+          <div><span class="eyebrow" data-ar="الرئيسية" data-en="Home">الرئيسية</span><h2 data-ar="أداء المعرض" data-en="Showroom performance">أداء المعرض</h2><small id="homeRange" class="muted"></small></div>
+          <div class="dashboard-actions">
+            <div class="segmented" role="group" aria-label="Period">
+              <button type="button" data-period="day" data-ar="اليوم" data-en="Day">اليوم</button>
+              <button type="button" data-period="week" class="is-active" data-ar="أسبوع" data-en="Week">أسبوع</button>
+              <button type="button" data-period="month" data-ar="شهر" data-en="Month">شهر</button>
+              <button type="button" data-period="year" data-ar="سنة" data-en="Year">سنة</button>
+            </div>
+            <button class="button button-outline" id="homeRefresh" type="button" data-ar="تحديث البيانات" data-en="Refresh data">تحديث البيانات</button>
+          </div>
+        </div>
+        <p class="form-message error" id="homeError" role="alert"></p>
+        <div class="kpi-grid" id="homeKpis" aria-live="polite"></div>
+        <div class="analytics-grid">
+          <article class="panel chart-panel"><div class="panel-heading"><h3 id="salesChartTitle">المبيعات</h3></div><div class="bar-chart" id="salesChart" role="img" aria-label="Sales chart"></div></article>
+          <article class="panel chart-panel"><div class="panel-heading"><h3 id="visitsChartTitle">زيارات الموقع</h3></div><div class="bar-chart" id="visitsChart" role="img" aria-label="Visits chart"></div></article>
+        </div>
+        <section class="panel followers-admin-panel" id="followersPanel" aria-labelledby="followersAdminTitle">
+          <div class="panel-heading"><div><span class="eyebrow" data-ar="تظهر للعملاء على الموقع" data-en="Shown to customers on the site">تظهر للعملاء على الموقع</span><h3 id="followersAdminTitle" data-ar="متابعو صفحات المعرض" data-en="Showroom followers">متابعو صفحات المعرض</h3></div></div>
+          <form id="followersForm" class="followers-form" novalidate>
+            <label class="f-fb"><span>Facebook</span><input name="facebook" id="adminFollowersFacebook" type="text" inputmode="numeric" required></label>
+            <label class="f-ig"><span>Instagram</span><input name="instagram" id="adminFollowersInstagram" type="text" inputmode="numeric" required></label>
+            <label class="f-tt"><span>TikTok</span><input name="tiktok" id="adminFollowersTiktok" type="text" inputmode="numeric" required></label>
+            <button class="button button-gold" id="followersUpdate" type="submit" hidden data-ar="تحديث الموقع" data-en="Update website">تحديث الموقع</button>
+          </form>
+          <p id="followersStatus" class="form-message" role="status" aria-live="polite"></p>
+        </section>
+        <div class="home-columns">
+          <article class="panel"><div class="panel-heading"><h3 data-ar="تنبيهات تحتاج انتباهك" data-en="Needs your attention">تنبيهات تحتاج انتباهك</h3></div><ul class="simple-list alert-list" id="homeAlerts"></ul></article>
+          <article class="panel"><div class="panel-heading"><h3 data-ar="حالة المخزون" data-en="Inventory snapshot">حالة المخزون</h3></div><ul class="simple-list" id="homeInventory"></ul></article>
+          <article class="panel"><div class="panel-heading"><h3 data-ar="آخر المبيعات" data-en="Recent sales">آخر المبيعات</h3></div><ul class="simple-list" id="recentSales"></ul></article>
+          <article class="panel"><div class="panel-heading"><h3 data-ar="الأكثر مشاهدة" data-en="Most viewed vehicles">الأكثر مشاهدة</h3></div><ol class="simple-list" id="topVehicles"></ol></article>
+          <article class="panel"><div class="panel-heading"><h3 data-ar="مصادر الزيارات" data-en="Traffic sources">مصادر الزيارات</h3></div><ul class="simple-list" id="sourceBreakdown"></ul></article>
+          <article class="panel quick-panel"><div class="panel-heading"><h3 data-ar="اختصارات سريعة" data-en="Quick actions">اختصارات سريعة</h3></div><div class="quick-actions"><button class="button button-gold" type="button" data-goto="vehicles" data-then="addVehicle" data-ar="+ إضافة سيارة" data-en="+ Add vehicle">+ إضافة سيارة</button><button class="button button-outline" type="button" data-goto="employees" data-then="addEmployee" data-ar="+ إضافة موظف" data-en="+ Add employee">+ إضافة موظف</button></div></article>
+        </div>
+      </section>
+      <div class="view" id="view-vehicles" data-view-panel="vehicles" hidden>
+      <section class="panel inventory-panel" id="inventoryPanel">
+        <div class="vehicles-head">
+          <div><span class="eyebrow" data-ar="إدارة المعرض" data-en="Showroom management">إدارة المعرض</span><h2 data-ar="إدارة السيارات" data-en="Vehicles">إدارة السيارات</h2></div>
+          <button class="button button-gold add-big" id="addVehicle" type="button" data-ar="+ إضافة سيارة جديدة" data-en="+ Add new vehicle">+ إضافة سيارة جديدة</button>
+        </div>
+        <div class="publish-bar" data-publish-bar hidden>
+          <span id="publishText" data-ar="هناك تغييرات لم تظهر على الموقع بعد." data-en="There are changes not yet visible on the website.">هناك تغييرات لم تظهر على الموقع بعد.</span>
+          <button class="button button-gold" data-publish-site type="button" data-ar="تحديث الموقع" data-en="Update website">تحديث الموقع</button>
+        </div>
+        <div class="vehicle-stats" id="vehicleStats" aria-live="polite"></div>
+        <div class="vehicle-toolbar">
+          <input id="adminSearch" type="search" maxlength="100" placeholder="ابحث بالاسم أو الماركة أو الموديل…" data-ph-ar="ابحث بالاسم أو الماركة أو الموديل…" data-ph-en="Search by name, brand or model…">
+          <select id="statusFilter" aria-label="Status"><option value="" data-ar="كل الحالات" data-en="All statuses">كل الحالات</option><option value="available" data-ar="متاحة" data-en="Available">متاحة</option><option value="reserved" data-ar="محجوزة" data-en="Reserved">محجوزة</option><option value="sold" data-ar="مباعة" data-en="Sold">مباعة</option></select>
+          <select id="conditionFilter" aria-label="Condition"><option value="" data-ar="جديدة ومستعملة" data-en="New & used">جديدة ومستعملة</option><option value="new" data-ar="جديدة" data-en="New">جديدة</option><option value="used" data-ar="مستعملة" data-en="Used">مستعملة</option></select>
+          <select id="visibilityFilter" aria-label="Visibility"><option value="active" data-ar="السيارات الحالية" data-en="Current">السيارات الحالية</option><option value="hidden" data-ar="المخفية" data-en="Hidden">المخفية</option><option value="archived" data-ar="الأرشيف" data-en="Archive">الأرشيف</option></select>
+          <label class="date-filter"><span data-ar="من" data-en="From">من</span><input type="date" id="dateFrom"></label>
+          <label class="date-filter"><span data-ar="إلى" data-en="To">إلى</span><input type="date" id="dateTo"></label>
+        </div>
+        <div class="sort-bar" id="sortBar" role="group" aria-label="Sort">
+          <span class="sort-label" data-ar="ترتيب حسب:" data-en="Sort by:">ترتيب حسب:</span>
+          <button type="button" data-sort="manual" class="is-active" data-ar="ترتيب المعرض" data-en="Showroom order">ترتيب المعرض</button>
+          <button type="button" data-sort="name" data-ar="الاسم" data-en="Name">الاسم</button>
+          <button type="button" data-sort="price" data-ar="السعر" data-en="Price">السعر</button>
+          <button type="button" data-sort="year" data-ar="السنة" data-en="Year">السنة</button>
+          <button type="button" data-sort="date" data-ar="التاريخ" data-en="Date">التاريخ</button>
+          <button type="button" data-sort="status" data-ar="الحالة" data-en="Status">الحالة</button>
+        </div>
+        <div class="vehicle-grid" id="vehicleGrid"></div>
+        <p class="empty-state" id="inventoryEmpty" hidden data-ar="لا توجد سيارات مطابقة. اضغط «+ إضافة سيارة جديدة» لإضافة أول سيارة." data-en="No matching vehicles. Press “+ Add new vehicle” to add one.">لا توجد سيارات مطابقة. اضغط «+ إضافة سيارة جديدة» لإضافة أول سيارة.</p>
+      </section>
+      </div>
+      <div class="view" id="view-employees" data-view-panel="employees" hidden>
+      <section class="panel employees-panel" id="employeesPanel" aria-labelledby="employeesTitle">
+        <div class="panel-heading employees-heading">
+          <div><span class="eyebrow" data-ar="إدارة الفريق" data-en="Team management">إدارة الفريق</span><h3 id="employeesTitle" data-ar="الموظفون" data-en="Employees">الموظفون</h3></div>
+          <button class="button button-gold" id="addEmployee" type="button" data-ar="+ إضافة موظف" data-en="+ Add employee">+ إضافة موظف</button>
+        </div>
+        <div class="publish-bar" data-publish-bar hidden><span data-ar="هناك تغييرات لم تظهر على الموقع بعد." data-en="There are changes not yet visible on the website.">هناك تغييرات لم تظهر على الموقع بعد.</span><button class="button button-gold" data-publish-site type="button" data-ar="تحديث الموقع" data-en="Update website">تحديث الموقع</button></div>
+        <div class="employee-stats" id="employeeStats" aria-live="polite"></div>
+        <div class="employee-tools">
+          <label><span data-ar="بحث" data-en="Search">بحث</span><input id="employeeSearch" type="search" data-ph-ar="الاسم، الكود، الوظيفة أو الهاتف" data-ph-en="Name, code, job title or phone" placeholder="الاسم، الكود، الوظيفة أو الهاتف"></label>
+          <label><span data-ar="الدور" data-en="Role">الدور</span><select id="employeeRoleFilter"></select></label>
+          <label><span data-ar="الحالة" data-en="Status">الحالة</span><select id="employeeStatusFilter"></select></label>
+          <label><span data-ar="العرض" data-en="View">العرض</span><select id="employeeArchiveFilter"><option value="" data-ar="الموظفون الحاليون" data-en="Current staff">الموظفون الحاليون</option><option value="1" data-ar="الأرشيف" data-en="Archive">الأرشيف</option></select></label>
+        </div>
+        <p id="employeesMessage" class="form-message employees-message" role="status" aria-live="polite"></p>
+        <ul class="employee-cards" id="employeeList"></ul>
+        <p class="empty-state" id="employeesEmpty" hidden data-ar="لا يوجد موظفون بعد. اضغط «+ إضافة موظف» لتسجيل أول موظف." data-en="No employees yet. Press “+ Add employee” to register the first one.">لا يوجد موظفون بعد. اضغط «+ إضافة موظف» لتسجيل أول موظف.</p>
+        <p class="employee-foundation-note" data-ar="بيانات الموظفين (المرتب وصورة البطاقة والأرقام الخاصة) ظاهرة للمدير فقط ومحمية داخل قاعدة البيانات. الأذونات تُحفظ مع كل موظف وتُطبَّق على حسابه عند تفعيل دخول الموظفين." data-en="Employee data (salary, ID card and private numbers) is visible to the manager only and protected in the database. Permissions are saved with each employee and apply to their account once employee sign-in is enabled.">بيانات الموظفين (المرتب وصورة البطاقة والأرقام الخاصة) ظاهرة للمدير فقط ومحمية داخل قاعدة البيانات. الأذونات تُحفظ مع كل موظف وتُطبَّق على حسابه عند تفعيل دخول الموظفين.</p>
+      </section>
+      </div>
+      <section class="view" id="view-deals" data-view-panel="deals" hidden>
+        <div id="dealsRoot">
+          <section class="panel deals-panel">
+            <div class="panel-heading deals-heading">
+              <div><span class="eyebrow" data-ar="المعاملات" data-en="Transactions">المعاملات</span><h3 data-ar="إدارة المعاملات" data-en="Transactions">إدارة المعاملات</h3></div>
+              <div class="deals-add"><button class="button button-gold" id="addDeal" type="button">+ معاملة عميل جديدة</button><button class="button button-gold" id="addEmpTx" type="button" hidden>+ معاملة موظف جديدة</button></div>
+            </div>
+            <div class="deal-tabs" id="dealsTabs" role="tablist"></div>
+            <p id="dealsMessage" class="form-message" role="status" aria-live="polite"></p>
+            <div id="dealsCenter"></div>
+            <div id="empTxBox" hidden></div>
+            <div id="dealsListBox" hidden><div class="deal-toolbar-filters" id="dealsToolbar"></div><div class="deal-grid" id="dealsGrid"></div></div>
+          </section>
+        </div>
+      </section>
+      <div class="dashboard-footer"><span id="dashboardMessage" role="status" aria-live="polite"></span></div>
+        </main>
+      </div>
+    </section>
+  </main>
+
+
+  <dialog class="vehicle-dialog deal-dialog" id="dealDialog" aria-label="Deal form"></dialog>
+  <dialog class="vehicle-dialog deal-dialog" id="notifDialog" aria-label="Notifications"></dialog>
+  <dialog class="vehicle-dialog deal-dialog" id="empTxDialog" aria-label="Employee transaction"></dialog>
+  <dialog class="vehicle-dialog deal-dialog" id="dealDetail" aria-label="Deal details"></dialog>
+
+  <dialog class="employee-dialog" id="employeeProfile" aria-labelledby="profileTitle">
+    <div class="employee-form">
+      <div class="dialog-head"><div><span class="eyebrow" data-ar="الملف الشخصي" data-en="Profile">الملف الشخصي</span><h2 id="profileTitle"></h2></div><button class="button button-outline" id="closeProfile" type="button" data-ar="إغلاق" data-en="Close">إغلاق</button></div>
+      <div class="profile-body" id="profileBody"></div>
+      <h3 data-ar="سجل نشاط الموظف" data-en="Activity log">سجل نشاط الموظف</h3>
+      <ul class="simple-list" id="profileActivity"></ul>
+    </div>
+  </dialog>
+  <dialog class="employee-dialog" id="employeeDialog" aria-labelledby="employeeDialogTitle">
+    <form id="employeeForm" novalidate>
+      <div class="dialog-head"><div><span class="eyebrow" data-ar="ملف الموظف" data-en="Employee file">ملف الموظف</span><h2 id="employeeDialogTitle">إضافة موظف</h2></div><button class="close-dialog" id="closeEmployeeDialog" type="button" aria-label="Close">×</button></div>
+      <input type="hidden" name="id">
+      
+
+      <fieldset class="emp-section">
+        <legend data-ar="١ — البيانات الأساسية" data-en="1 — Basic details">١ — البيانات الأساسية</legend>
+        <div class="emp-photo">
+          <div class="emp-avatar" id="empPhotoPreview" aria-hidden="true">👤</div>
+          <div class="emp-photo-actions">
+            <label class="upload-control"><span data-ar="الصورة الشخصية (اختيارية)" data-en="Personal photo (optional)">الصورة الشخصية (اختيارية)</span><input type="file" name="photo" id="empPhotoInput" accept="image/jpeg,image/png,image/webp"></label>
+            <button class="small-action" type="button" id="empPhotoRemove" hidden data-ar="إزالة الصورة" data-en="Remove photo">إزالة الصورة</button>
+          </div>
+        </div>
+        <div class="form-grid employee-form-grid">
+          <label><span data-ar="الاسم بالكامل *" data-en="Full name *">الاسم بالكامل *</span><input name="full_name" type="text" required maxlength="120" autocomplete="off"><em class="field-error" data-error-for="full_name"></em></label>
+          <label><span data-ar="الوظيفة" data-en="Job title">الوظيفة</span><input name="job_title" type="text" maxlength="120"><em class="field-error" data-error-for="job_title"></em></label>
+          <label><span data-ar="القسم" data-en="Department">القسم</span><input name="department" type="text" maxlength="120"><em class="field-error" data-error-for="department"></em></label>
+          <label><span data-ar="النوع" data-en="Gender">النوع</span><select name="gender"><option value="" data-ar="—" data-en="—">—</option><option value="male" data-ar="ذكر (أستاذ)" data-en="Male (Mr.)">ذكر (أستاذ)</option><option value="female" data-ar="أنثى (أستاذة)" data-en="Female (Ms.)">أنثى (أستاذة)</option></select><em class="field-error" data-error-for="gender"></em></label>
+          <label><span data-ar="مواعيد العمل (اختياري)" data-en="Work hours (optional)">مواعيد العمل (اختياري)</span><input name="work_hours" type="text" maxlength="200" placeholder="مثال: ١٠ص – ٨م" data-ph-ar="مثال: ١٠ص – ٨م" data-ph-en="e.g. 10am – 8pm"><em class="field-error" data-error-for="work_hours"></em></label>
+          <label class="check-field full"><input name="show_on_site" type="checkbox"><span data-ar="إظهار اسمه ورقم شغله للعملاء في الموقع (بعد «تحديث الموقع»)" data-en="Show his/her name and work number to customers on the website (after “Update website”)">إظهار اسمه ورقم شغله للعملاء في الموقع (بعد «تحديث الموقع»)</span></label>
+          <label><span data-ar="كود الموظف" data-en="Employee code">كود الموظف</span><input name="employee_code" type="text" maxlength="30" dir="ltr" autocapitalize="characters"><em class="field-error" data-error-for="employee_code"></em><small data-ar="يُولَّد تلقائيًا (مثل EMP-0001) إن تركته فارغًا، ويمكنك كتابة أو تغيير أي كود." data-en="Generated automatically (e.g. EMP-0001) if left empty. You can type or change any code.">يُولَّد تلقائيًا (مثل EMP-0001) إن تركته فارغًا، ويمكنك كتابة أو تغيير أي كود.</small></label>
+          <label><span data-ar="الحالة" data-en="Status">الحالة</span><select name="status"><option value="active" data-ar="نشط" data-en="Active">نشط</option><option value="inactive" data-ar="غير نشط (موقوف)" data-en="Inactive (suspended)">غير نشط (موقوف)</option></select></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="emp-section">
+        <legend data-ar="٢ — الاتصال والعنوان" data-en="2 — Contact and address">٢ — الاتصال والعنوان</legend>
+        <div class="form-grid employee-form-grid">
+          <label><span data-ar="رقم الشغل" data-en="Work phone">رقم الشغل</span><input name="work_phone" type="tel" dir="ltr" inputmode="tel" autocomplete="off"><em class="field-error" data-error-for="work_phone"></em></label>
+          <label><span data-ar="الرقم الخاص" data-en="Private phone">الرقم الخاص</span><input name="private_phone" type="tel" dir="ltr" inputmode="tel" autocomplete="off"><em class="field-error" data-error-for="private_phone"></em></label>
+          <label class="full"><span data-ar="العنوان" data-en="Address">العنوان</span><textarea name="address" rows="2" maxlength="400"></textarea><em class="field-error" data-error-for="address"></em></label>
+          <label><span data-ar="اسم شخص للطوارئ" data-en="Emergency contact name">اسم شخص للطوارئ</span><input name="emergency_contact_name" type="text" maxlength="120"><em class="field-error" data-error-for="emergency_contact_name"></em></label>
+          <label><span data-ar="رقم شخص للطوارئ" data-en="Emergency contact phone">رقم شخص للطوارئ</span><input name="emergency_contact_phone" type="tel" dir="ltr" inputmode="tel"><em class="field-error" data-error-for="emergency_contact_phone"></em></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="emp-section">
+        <legend data-ar="٣ — الهوية" data-en="3 — Identity">٣ — الهوية</legend>
+        <div class="form-grid employee-form-grid">
+          <label><span data-ar="الرقم القومي" data-en="National ID number">الرقم القومي</span><input name="national_id_number" type="text" dir="ltr" inputmode="numeric" maxlength="20"><em class="field-error" data-error-for="national_id_number"></em><small data-ar="14 رقمًا." data-en="14 digits.">14 رقمًا.</small></label>
+          <div class="field-block"><span class="field-title" data-ar="صورة البطاقة" data-en="ID card image">صورة البطاقة</span>
+            <div class="emp-idcard"><div class="emp-idcard-preview" id="empIdPreview"><span data-ar="لا توجد صورة" data-en="No image">لا توجد صورة</span></div>
+              <div class="emp-photo-actions"><label class="upload-control"><span data-ar="رفع صورة البطاقة" data-en="Upload ID card">رفع صورة البطاقة</span><input type="file" name="id_card" id="empIdInput" accept="image/jpeg,image/png,image/webp"></label>
+              <button class="small-action" type="button" id="empIdRemove" hidden data-ar="إزالة" data-en="Remove">إزالة</button></div></div>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="emp-section">
+        <legend data-ar="٤ — الوظيفة والمرتب" data-en="4 — Job and salary">٤ — الوظيفة والمرتب</legend>
+        <div class="form-grid employee-form-grid">
+          <label><span data-ar="تاريخ التعيين" data-en="Hire date">تاريخ التعيين</span><input name="hire_date" type="date"><em class="field-error" data-error-for="hire_date"></em></label>
+          <label><span data-ar="المرتب الشهري (جنيه)" data-en="Monthly salary (EGP)">المرتب الشهري (جنيه)</span><input name="monthly_salary_egp" type="text" dir="ltr" inputmode="decimal" autocomplete="off"><em class="field-error" data-error-for="monthly_salary_egp"></em></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="emp-section" id="empLoginSection">
+        <legend data-ar="بيانات تسجيل الدخول" data-en="Sign-in details">بيانات تسجيل الدخول</legend>
+        <div class="form-grid employee-form-grid">
+          <label class="full"><span data-ar="بريد الدخول (نفس بريد حسابه في Supabase)" data-en="Sign-in e-mail (same as his/her Supabase account)">بريد الدخول (نفس بريد حسابه في Supabase)</span><input name="login_email" type="email" maxlength="254" dir="ltr" autocomplete="off"><em class="field-error" data-error-for="login_email"></em></label>
+          <p class="muted full" data-ar="لا تُحفظ كلمة المرور هنا أبدًا. استخدم زر «إعادة تعيين كلمة المرور» على بطاقة الموظف لإرسال رابط تغييرها إلى بريده." data-en="Passwords are never stored here. Use “Reset password” on the employee card to e-mail a reset link.">لا تُحفظ كلمة المرور هنا أبدًا. استخدم زر «إعادة تعيين كلمة المرور» على بطاقة الموظف لإرسال رابط تغييرها إلى بريده.</p>
+        </div>
+      </fieldset>
+
+      <fieldset class="emp-section">
+        <legend data-ar="٥ — الأذونات" data-en="5 — Permissions">٥ — الأذونات</legend>
+        <div class="form-grid employee-form-grid"><label><span data-ar="الدور الوظيفي (يضبط الأذونات تلقائيًا)" data-en="Job role (sets the permissions automatically)">الدور الوظيفي (يضبط الأذونات تلقائيًا)</span><select name="role" id="empRole"></select><small data-ar="اختر الدور ثم عدّل أي إذن بالأسفل حسب الحاجة." data-en="Pick the role, then adjust any permission below as needed.">اختر الدور ثم عدّل أي إذن بالأسفل حسب الحاجة.</small></label></div>
+        <div class="perm-groups" id="permGroups"></div>
+      </fieldset>
+
+      <fieldset class="emp-section">
+        <legend data-ar="٦ — ملاحظات" data-en="6 — Notes">٦ — ملاحظات</legend>
+        <div class="form-grid employee-form-grid"><label class="full"><span data-ar="ملاحظات" data-en="Notes">ملاحظات</span><textarea name="notes" rows="3" maxlength="2000"></textarea></label></div>
+      </fieldset>
+
+      <div class="dialog-actions emp-actions"><p id="employeeMessage" class="form-message" role="alert" aria-live="polite"></p><button class="button button-outline" id="cancelEmployee" type="button" data-ar="إلغاء" data-en="Cancel">إلغاء</button><button class="button button-gold" id="saveEmployee" type="submit" data-ar="حفظ الموظف" data-en="Save employee">حفظ الموظف</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="vehicle-dialog" id="vehicleDialog" aria-labelledby="dialogTitle">
+    <form id="vehicleForm" novalidate>
+      <div class="dialog-head"><div><span class="eyebrow" data-ar="بيانات المخزون" data-en="Inventory record">بيانات المخزون</span><h2 id="dialogTitle" data-ar="إضافة سيارة" data-en="Add vehicle">إضافة سيارة</h2></div><button class="close-dialog" id="closeDialog" type="button" aria-label="Close">×</button></div>
+      <input type="hidden" name="id">
+<section class="photo-manager">
+        <div class="panel-heading"><div><h3 data-ar="صور السيارة" data-en="Vehicle photos">صور السيارة</h3><p class="muted" data-ar="JPG أو PNG أو WebP أو AVIF حتى 10 ميجابايت لكل صورة. الصور المرفوعة عامة للعرض." data-en="JPG, PNG, WebP, or AVIF up to 10 MB per image. Uploaded photos are public for display.">JPG أو PNG أو WebP أو AVIF حتى 10 ميجابايت لكل صورة. الصور المرفوعة عامة للعرض.</p></div></div>
+        <label class="upload-control"><span data-ar="اختر صورًا متعددة" data-en="Choose multiple photos">اختر صورًا متعددة</span><input id="photoFiles" type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple></label>
+        <div class="photo-list" id="photoList"></div>
+      </section>
+      <div class="form-grid">
+        <label><span data-ar="الماركة بالعربية *" data-en="Brand in Arabic *">الماركة بالعربية *</span><input name="brand_ar" required maxlength="120"></label>
+        <label><span data-ar="الماركة بالإنجليزية *" data-en="Brand in English *">الماركة بالإنجليزية *</span><input name="brand_en" required maxlength="120" dir="ltr"></label>
+        <label><span data-ar="الموديل بالعربية *" data-en="Model in Arabic *">الموديل بالعربية *</span><input name="model_ar" required maxlength="120"></label>
+        <label><span data-ar="الموديل بالإنجليزية *" data-en="Model in English *">الموديل بالإنجليزية *</span><input name="model_en" required maxlength="120" dir="ltr"></label>
+        <label><span data-ar="الفئة بالعربية" data-en="Trim in Arabic">الفئة بالعربية</span><input name="trim_ar" maxlength="120"></label>
+        <label><span data-ar="الفئة بالإنجليزية" data-en="Trim in English">الفئة بالإنجليزية</span><input name="trim_en" maxlength="120" dir="ltr"></label>
+        <label><span data-ar="رابط السيارة (slug)" data-en="Vehicle link (slug)">رابط السيارة (slug)</span><input name="slug" maxlength="120" dir="ltr" pattern="[a-z0-9]+(-[a-z0-9]+)*"><small data-ar="يُنشأ تلقائيًا إن تُرك فارغًا. تغييره لاحقًا يغيّر الرابط." data-en="Generated if left blank. Changing it later changes the share link.">يُنشأ تلقائيًا إن تُرك فارغًا. تغييره لاحقًا يغيّر الرابط.</small></label>
+        <label><span data-ar="سنة الصنع *" data-en="Year *">سنة الصنع *</span><input name="year" type="number" min="1886" max="2100" required></label>
+        <label><span data-ar="السعر بالجنيه المصري" data-en="Price in EGP">السعر بالجنيه المصري</span><input name="price_egp" type="number" min="0" step="0.01"></label>
+        <label><span data-ar="الكيلومترات" data-en="Mileage (km)">الكيلومترات</span><input name="mileage_km" type="number" min="0" step="1"></label>
+        <label><span data-ar="المحرك بالعربية" data-en="Engine in Arabic">المحرك بالعربية</span><input name="engine_ar" maxlength="160"></label>
+        <label><span data-ar="المحرك بالإنجليزية" data-en="Engine in English">المحرك بالإنجليزية</span><input name="engine_en" maxlength="160" dir="ltr"></label>
+        <label><span data-ar="ناقل الحركة" data-en="Transmission">ناقل الحركة</span><select name="transmission"><option value="">—</option><option value="automatic">أوتوماتيك / Automatic</option><option value="manual">يدوي / Manual</option><option value="cvt">CVT</option><option value="dct">DCT</option><option value="other">أخرى / Other</option></select></label>
+        <label><span data-ar="الوقود" data-en="Fuel">الوقود</span><select name="fuel"><option value="">—</option><option value="petrol">بنزين / Petrol</option><option value="diesel">سولار / Diesel</option><option value="hybrid">هجين / Hybrid</option><option value="electric">كهرباء / Electric</option><option value="gas">غاز / Gas</option><option value="other">أخرى / Other</option></select></label>
+        <label><span data-ar="الحالة" data-en="Status">الحالة</span><select name="status"><option value="available">متاحة / Available</option><option value="reserved">محجوزة / Reserved</option><option value="sold">مباعة / Sold</option></select></label>
+        <label class="check-field"><input name="is_published" type="checkbox" checked><span data-ar="منشورة على الموقع" data-en="Published on website">منشورة على الموقع</span></label>
+        <label><span data-ar="اللون الخارجي بالعربية" data-en="Exterior color in Arabic">اللون الخارجي بالعربية</span><input name="color_ar" maxlength="120"></label>
+        <label><span data-ar="اللون الخارجي بالإنجليزية" data-en="Exterior color in English">اللون الخارجي بالإنجليزية</span><input name="color_en" maxlength="120" dir="ltr"></label>
+        <label><span data-ar="اللون الداخلي بالعربية" data-en="Interior color in Arabic">اللون الداخلي بالعربية</span><input name="interior_color_ar" maxlength="120"></label>
+        <label><span data-ar="اللون الداخلي بالإنجليزية" data-en="Interior color in English">اللون الداخلي بالإنجليزية</span><input name="interior_color_en" maxlength="120" dir="ltr"></label>
+        <label><span data-ar="حالة الهيكل بالعربية" data-en="Body condition in Arabic">حالة الهيكل بالعربية</span><input name="body_condition_ar" maxlength="240"></label>
+        <label><span data-ar="حالة الهيكل بالإنجليزية" data-en="Body condition in English">حالة الهيكل بالإنجليزية</span><input name="body_condition_en" maxlength="240" dir="ltr"></label>
+        <label class="check-field"><input name="cash_available" type="checkbox" checked><span data-ar="متاحة للشراء النقدي" data-en="Cash purchase available">متاحة للشراء النقدي</span></label>
+        <label class="check-field"><input name="installment_available" type="checkbox"><span data-ar="متاحة للتقسيط" data-en="Installments available">متاحة للتقسيط</span></label>
+        <label><span data-ar="المقدم" data-en="Down payment">المقدم</span><input name="down_payment" type="number" min="0" step="0.01"></label>
+        <label><span data-ar="المتبقي" data-en="Remaining balance">المتبقي</span><input name="remaining_amount" type="number" min="0" step="0.01"></label>
+        <label><span data-ar="مدة التقسيط بالشهور" data-en="Installment term (months)">مدة التقسيط بالشهور</span><input name="installment_months" type="number" min="1" max="600"></label>
+        <label><span data-ar="القسط الشهري" data-en="Monthly installment">القسط الشهري</span><input name="installment_amount" type="number" min="0" step="0.01"></label>
+        <label><span data-ar="ملاحظات التقسيط بالعربية" data-en="Installment notes in Arabic">ملاحظات التقسيط بالعربية</span><textarea name="installment_notes_ar" rows="2" maxlength="2000"></textarea></label>
+        <label><span data-ar="ملاحظات التقسيط بالإنجليزية" data-en="Installment notes in English">ملاحظات التقسيط بالإنجليزية</span><textarea name="installment_notes_en" rows="2" maxlength="2000" dir="ltr"></textarea></label>
+        <label><span data-ar="الوصف بالعربية" data-en="Description in Arabic">الوصف بالعربية</span><textarea name="description_ar" rows="3" maxlength="6000"></textarea></label>
+        <label><span data-ar="الوصف بالإنجليزية" data-en="Description in English">الوصف بالإنجليزية</span><textarea name="description_en" rows="3" maxlength="6000" dir="ltr"></textarea></label>
+        <label><span data-ar="التجهيزات بالعربية — عنصر في كل سطر" data-en="Features in Arabic — one per line">التجهيزات بالعربية — عنصر في كل سطر</span><textarea name="features_ar" rows="4" maxlength="8000"></textarea></label>
+        <label><span data-ar="التجهيزات بالإنجليزية — عنصر في كل سطر" data-en="Features in English — one per line">التجهيزات بالإنجليزية — عنصر في كل سطر</span><textarea name="features_en" rows="4" maxlength="8000" dir="ltr"></textarea></label>
+        <label class="full"><span data-ar="مواصفات إضافية بصيغة JSON (كائن مفاتيح وقيم)" data-en="Additional specifications as JSON (key/value object)">مواصفات إضافية بصيغة JSON (كائن مفاتيح وقيم)</span><textarea name="specifications" rows="5" dir="ltr" placeholder='{"drivetrain":"FWD","seats":5}'></textarea><small data-ar="مثال: {&quot;السعة&quot;:&quot;1600 سي سي&quot;}. اتركه فارغًا إن لم توجد مواصفات إضافية." data-en="Example: {&quot;Displacement&quot;:&quot;1600 cc&quot;}. Leave blank when there are no extra specifications.">مثال: {"السعة":"1600 سي سي"}. اتركه فارغًا إن لم توجد مواصفات إضافية.</small></label>
+        <h3 class="form-section full" data-ar="بيانات إضافية للسيارة" data-en="More vehicle details">بيانات إضافية للسيارة</h3>
+        <label><span data-ar="حالة السيارة (جديدة / مستعملة)" data-en="Condition (new / used)">حالة السيارة (جديدة / مستعملة)</span><select name="condition"><option value="">—</option><option value="new">جديدة / New</option><option value="used">مستعملة / Used</option></select></label>
+        <label><span data-ar="عدد السلندرات" data-en="Cylinders">عدد السلندرات</span><input name="cylinders" type="number" min="1" max="16"></label>
+        <label><span data-ar="نظام الدفع" data-en="Drivetrain">نظام الدفع</span><select name="drivetrain"><option value="">—</option><option value="fwd">دفع أمامي / FWD</option><option value="rwd">دفع خلفي / RWD</option><option value="awd">دفع رباعي دائم / AWD</option><option value="4wd">دفع رباعي / 4WD</option><option value="other">أخرى / Other</option></select></label>
+        <label><span data-ar="حالة الطلاء بالعربية" data-en="Paint condition (Arabic)">حالة الطلاء بالعربية</span><input name="paint_condition_ar" type="text"></label>
+        <label><span data-ar="حالة الطلاء بالإنجليزية" data-en="Paint condition (English)">حالة الطلاء بالإنجليزية</span><input name="paint_condition_en" type="text" dir="ltr"></label>
+        <label><span data-ar="حالة الصالون بالعربية" data-en="Interior condition (Arabic)">حالة الصالون بالعربية</span><input name="interior_condition_ar" type="text"></label>
+        <label><span data-ar="حالة الصالون بالإنجليزية" data-en="Interior condition (English)">حالة الصالون بالإنجليزية</span><input name="interior_condition_en" type="text" dir="ltr"></label>
+        <label><span data-ar="رقم الشاسيه (خاص بالإدارة، لا يظهر للعملاء)" data-en="Chassis / VIN (private, never shown to customers)">رقم الشاسيه (خاص بالإدارة، لا يظهر للعملاء)</span><input name="vin" type="text" maxlength="40" dir="ltr"></label>
+        <label><span data-ar="رقم الموتور (خاص بالإدارة، لا يظهر للعملاء)" data-en="Engine number (private, never shown)">رقم الموتور (خاص بالإدارة، لا يظهر للعملاء)</span><input name="engine_number" type="text" maxlength="40" dir="ltr"></label>
+        <h3 class="form-section full" data-ar="الأسعار والعروض" data-en="Prices & offers">الأسعار والعروض</h3>
+        <label><span data-ar="سعر الاستلام الفوري" data-en="Instant-delivery price">سعر الاستلام الفوري</span><input name="instant_price_egp" type="number" min="0" step="0.01"></label>
+        <label><span data-ar="قيمة الخصم (ج.م)" data-en="Discount amount (EGP)">قيمة الخصم (ج.م)</span><input name="discount_egp" type="number" min="0" step="0.01"></label>
+        <label><span data-ar="العرض بالعربية (مثال: خصم الشتاء)" data-en="Offer (Arabic)">العرض بالعربية (مثال: خصم الشتاء)</span><input name="offer_ar" type="text"></label>
+        <label><span data-ar="العرض بالإنجليزية" data-en="Offer (English)">العرض بالإنجليزية</span><input name="offer_en" type="text" dir="ltr"></label>
+        <label class="check-field"><input name="trade_in_available" type="checkbox"><span data-ar="متاح الاستبدال" data-en="Trade-in accepted">متاح الاستبدال</span></label>
+        <label class="check-field"><input name="instant_delivery" type="checkbox"><span data-ar="متاح الاستلام الفوري" data-en="Instant delivery available">متاح الاستلام الفوري</span></label>
+        <h3 class="form-section full" data-ar="الإعلان" data-en="Listing">الإعلان</h3>
+        <label><span data-ar="عنوان الإعلان بالعربية" data-en="Listing title (Arabic)">عنوان الإعلان بالعربية</span><input name="headline_ar" type="text" maxlength="160"></label>
+        <label><span data-ar="عنوان الإعلان بالإنجليزية" data-en="Listing title (English)">عنوان الإعلان بالإنجليزية</span><input name="headline_en" type="text" maxlength="160" dir="ltr"></label>
+        <label><span data-ar="المميزات الإضافية بالعربية — ميزة في كل سطر" data-en="Extra highlights (Arabic) — one per line">المميزات الإضافية بالعربية — ميزة في كل سطر</span><textarea name="extra_features_ar" rows="3" maxlength="6000"></textarea></label>
+        <label><span data-ar="المميزات الإضافية بالإنجليزية — ميزة في كل سطر" data-en="Extra highlights (English) — one per line">المميزات الإضافية بالإنجليزية — ميزة في كل سطر</span><textarea name="extra_features_en" rows="3" maxlength="6000" dir="ltr"></textarea></label>
+        <label><span data-ar="ملاحظات وشروط خاصة بالعربية (تظهر للعملاء)" data-en="Special notes & terms (Arabic, shown to customers)">ملاحظات وشروط خاصة بالعربية (تظهر للعملاء)</span><textarea name="terms_ar" rows="2" maxlength="6000"></textarea></label>
+        <label><span data-ar="ملاحظات وشروط خاصة بالإنجليزية" data-en="Special notes & terms (English)">ملاحظات وشروط خاصة بالإنجليزية</span><textarea name="terms_en" rows="2" maxlength="6000" dir="ltr"></textarea></label>
+        <label class="full"><span data-ar="ملاحظات داخلية للإدارة (لا تظهر للعملاء)" data-en="Private manager notes (never shown)">ملاحظات داخلية للإدارة (لا تظهر للعملاء)</span><textarea name="private_notes" rows="2" maxlength="4000"></textarea></label>
+        <label><span data-ar="رابط فيديو السيارة (اختياري، يبدأ بـ https://)" data-en="Vehicle video link (optional, https://)">رابط فيديو السيارة (اختياري، يبدأ بـ https://)</span><input name="video_url" type="url" dir="ltr"></label>
+        <label class="upload-control full"><span data-ar="أو ارفع ملف فيديو (MP4 / WebM / MOV حتى 50 ميجابايت)" data-en="Or upload a video file (MP4 / WebM / MOV, up to 50 MB)">أو ارفع ملف فيديو (MP4 / WebM / MOV حتى 50 ميجابايت)</span><input id="videoFile" type="file" accept="video/mp4,video/webm,video/quicktime"></label>
+        <label class="check-field full" id="removeVideoRow" hidden><input id="removeVideo" type="checkbox"><span data-ar="حذف الفيديو المرفوع الحالي" data-en="Remove the current uploaded video">حذف الفيديو المرفوع الحالي</span></label>
+        <h3 class="form-section full" data-ar="علامة NEW" data-en="NEW badge">علامة NEW</h3>
+        <label><span data-ar="عدد أيام علامة NEW من اليوم (0 = بدون علامة، اتركه فارغًا للإبقاء على الحالي)" data-en="NEW badge days from today (0 = none, blank = keep current)">عدد أيام علامة NEW من اليوم (0 = بدون علامة، اتركه فارغًا للإبقاء على الحالي)</span><input name="new_days" type="number" min="0" max="365" step="1"></label>
+        <p class="muted full" id="newBadgeInfo"></p>
+      </div>
+
+      <div class="dialog-actions"><span class="form-message" id="vehicleMessage" role="status" aria-live="polite"></span><button class="button button-outline" id="cancelVehicle" type="button" data-ar="إلغاء" data-en="Cancel">إلغاء</button><button class="button button-gold" id="saveVehicle" type="submit" data-ar="حفظ السيارة" data-en="Save vehicle">حفظ السيارة</button></div>
+    </form>
+  </dialog>
+
+  <footer class="admin-footer"><span>ALHANA MOTORS</span><span data-ar="إدارة المخزون — صلاحيات آمنة عبر PostgreSQL وSupabase" data-en="Inventory management — secured by PostgreSQL and Supabase">إدارة المخزون — صلاحيات آمنة عبر PostgreSQL وSupabase</span></footer>
+  <script type="module" src="/src/admin.js"></script>
+</body>
+</html>
