@@ -37,7 +37,7 @@ addEventListener("load",e=>{const i=e.target;if(i&&i.tagName==="IMG"&&i.closest(
 
 // Reveal is opt-in only after this module loads, so a failed/disabled JS load never hides content.
 const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(({target,isIntersecting})=>target.classList.toggle("in",isIntersecting)),{threshold:.1,rootMargin:"0px 0px -5% 0px"}):null;
-const watch=e=>{if(RM||!io){e.classList.add("in");return}e.classList.add("rv");io.observe(e)};
+const watch=e=>{if(!io){e.classList.add("in");return}e.classList.add("rv");io.observe(e)};
 
 const videoBlock=c=>{if(c.video_file)return `<video class="car-video" controls playsinline preload="metadata" src="${esc(c.video_file)}"></video>`;if(c.video_url&&/^https:\/\//.test(c.video_url))return `<a class="video-link" href="${esc(c.video_url)}" target="_blank" rel="noopener noreferrer">▶ ${t("شاهد فيديو السيارة","Watch the car video")}</a>`;return ""};
 const newTag=c=>c.new_until&&Date.parse(c.new_until)>Date.now()?'<span class="tag-new">NEW</span>':"";
@@ -53,7 +53,7 @@ function render(){const l=filtered(),all=data().length;
  featureBox.querySelectorAll(".car").forEach(e=>{e.addEventListener("click",()=>openCar(e.dataset.slug));watch(e)});
  $("#cars").innerHTML=l.map(c=>`<article class="car${c.status==="sold"?" sold":""}" data-slug="${esc(c.slug)}"><div class="ph">${c.images[0]?`<img src="${esc(c.images[0])}" alt="${esc(title(c))}" loading="lazy" decoding="async" width="640" height="480">`:CARSVG}<span class="tag ${c.status==="sold"?"sold":c.status==="available"?"ok":""}">${stl(c.status)}</span>${newTag(c)}</div><div class="cb"><h3><button class="car-link" type="button">${esc(title(c))}</button></h3><p class="meta">${c.mileage_km!=null?nf(c.mileage_km)+" "+t("كم","km"):""}</p><p class="price">${priceHtml(c)}</p><div class="chips">${c.cash_available?`<span class="chip">${t("كاش","Cash")}</span>`:""}${c.installment_available?`<span class="chip i">${t("تقسيط","Installment")}</span>`:""}${c.instant_delivery?`<span class="chip">${t("استلام فوري","Instant delivery")}</span>`:""}${c.trade_in_available?`<span class="chip">${t("استبدال","Trade-in")}</span>`:""}</div></div></article>`).join("");
  $$("#cars .car").forEach((e,i)=>{e.style.setProperty("--d",(i%3)*.08+"s");watch(e)});
- $("#filters").hidden=!all;$("#reset").hidden=!all;$("#count").textContent=all?t(`${l.length} من ${all} سيارة`,`${l.length} of ${all} cars`):"";
+ $("#filters").hidden=false;$("#reset").hidden=!all;$("#count").textContent=all?t(`${l.length} من ${all} سيارة`,`${l.length} of ${all} cars`):"";
  $("#emptyT").textContent=all?t("لا توجد سيارات مطابقة","No matching cars"):t("لا توجد سيارات معروضة حاليًا","No cars on display right now");
  $("#emptyP").textContent=all?t("جرّب تغيير البحث أو الفلاتر أو أعد ضبطها.","Try changing the search or filters, or reset them."):t("تواصل معنا على واتساب أو بالاتصال لمعرفة السيارات المتاحة والأسعار المحدّثة.","Message us on WhatsApp or call to hear about available cars and current prices.");
  $("#empty").hidden=l.length>0;$("#goInst").hidden=!all;$("#askInst").hidden=!!all;$("#askInst").href=wa(t("أرغب في الاستفسار عن السيارات المتاحة بالتقسيط.","I’d like to ask about available cars on installment."))}
@@ -105,7 +105,9 @@ const links=$$("#mainNav a"),spy=new IntersectionObserver(es=>es.forEach(x=>{if(
 function scrub(){const p=$("[data-scrub]"),ws=p?p.querySelectorAll(".w"):[];if(!ws.length)return;const r=p.getBoundingClientRect(),vh=innerHeight,k=Math.min(1,Math.max(0,(vh*.9-r.top)/(r.height+vh*.4))),n=RM?ws.length:Math.round(k*ws.length);ws.forEach((w,i)=>w.classList.toggle("lit",i<n))}
 let tk=false;function onScroll(){if(tk)return;tk=true;requestAnimationFrame(()=>{tk=false;const mx=root.scrollHeight-innerHeight;$("#bar").style.width=(mx>0?scrollY/mx*100:0)+"%";$("#up").classList.toggle("show",scrollY>700);scrub()})}
 addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);$("#up").onclick=()=>scrollTo({top:0,behavior:RM?"auto":"smooth"});
-$$(".hero-content>*,.trust-item,.section-head,.premium-card,.experience-item,.filters,.info-card,.finance-card,.finance-note,.about-grid>*,.contact-card,.legal-box").forEach(e=>{e.style.setProperty("--d",Math.min([...e.parentNode.children].indexOf(e),4)*.1+"s");watch(e)});
+$$(".hero-content>*,.trust-item,.section-head,.premium-card,.experience-item,.trade-in-card,.featured-cta-inner,.info-card,.finance-card,.finance-note,.about-grid>*,.contact-card,.legal-box").forEach(e=>{e.style.setProperty("--d",Math.min([...e.parentNode.children].indexOf(e),4)*.1+"s");watch(e)});
+
+{const mt=$("#moreToggle"),mp=$("#morePanel");if(mt&&mp)mt.addEventListener("click",()=>{const o=mp.hidden;mp.hidden=!o;mt.setAttribute("aria-expanded",String(o))})}
 
 // contact form -> prepared WhatsApp message (no data stored)
 const fm=$("#contactForm"),cleanPh=v=>v.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[\s\-()]/g,"");

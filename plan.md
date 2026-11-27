@@ -19,7 +19,7 @@
 - `supabase/migrations/`: مخطط PostgreSQL والفهارس وRLS والدوال الآمنة وسياسات تخزين الصور.
 - `supabase/bootstrap-admin.example.sql`: إجراء مالك المشروع لمنح مستخدم Auth الموجود صلاحية مدير بعد التهيئة.
 - `.env.example` و`package.json` وملف القفل: إعداد Vite وعميل Supabase مع تثبيت الاعتمادات، من دون إدراج بيانات مشروع.
-- `README.txt` و`CHANGELOG.txt` و`TEST-REPORT.txt`: إرشادات الربط والتشغيل والنتائج وحدود ما لم يُختبر فعليًا.
+- `README.txt` و`CHANGELOG.txt`: إرشادات الربط والتشغيل وسجل التغييرات.
 
 ## أسلوب التصميم
 
