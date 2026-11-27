@@ -69,3 +69,15 @@ test('scroll reveal has JavaScript fallback, reversible visibility, and reduced-
   assert.match(site, /prefers-reduced-motion:reduce/);
   assert.match(html, /\.js \.rv\.in\{opacity:1;transform:none\}/);
 });
+
+
+test('scroll reveal replays in both directions and covers major page content', () => {
+  const site = readFileSync(new URL('../src/site.js', import.meta.url), 'utf8');
+  assert.match(site, /target\.classList\.toggle\("in",isIntersecting\)/);
+  assert.match(site, /rootMargin:"0px 0px -8% 0px"/);
+  assert.match(site, /\.hero-search/);
+  assert.match(site, /\.footer-grid>\*/);
+  assert.match(site, /dataset\.scrollRevealObserved/);
+  assert.match(html, /filter:blur\(3px\)/);
+  assert.match(html, /prefers-reduced-motion:reduce\)\{\.js \.rv,\.js \.rv\.in/);
+});

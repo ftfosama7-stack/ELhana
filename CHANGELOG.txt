@@ -16,3 +16,14 @@
 - تثبيت WhatsApp كأيقونة فقط أسفل اليسار، والاتصال كأيقونة كول سنتر فقط أسفل اليمين.
 - إزالة النصوص الظاهرة بجوار الأيقونات مع الحفاظ على الوصولية وقائمة جهات الاتصال التسع.
 - نجاح npm test (61/61) وnpm run build وفحص JavaScript.
+
+## Luxury Experience Phase 2
+- Refined the customer Hero with cinematic styling, responsive CTA layout, and reduced-motion support.
+- Expanded Smart Finder and connected it to the existing inventory filter controls.
+- Expanded vehicle comparison fields without inventing missing values.
+- Added focused Phase 2 tests and validation notes in LUXURY-EXPERIENCE-PHASE-2.md.
+
+2026-11-27 — Scroll reveal update
+- Expanded customer-facing reveal targets and made visibility transitions replay in both scroll directions.
+- Added duplicate-observer protection, a no-IntersectionObserver fallback, and explicit reduced-motion behavior.
+- Added regression coverage for bidirectional reveal and broader page coverage.
